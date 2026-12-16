@@ -7,13 +7,7 @@ import os
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
-from login import (
-    verify_login,
-    change_password,
-    password_is_enabled,
-    set_password_protection
-)
-from recovery import list_backups, restore_backup, get_backup_metadata
+from recovery import lt_backups, restore_backup, get_backup_metadata
 from database import DB_PATH, initialize_database
 
 
@@ -1345,17 +1339,6 @@ def show_settings():
         bg=BG
     ).pack(pady=(25, 20))
 
-    protection_var = tk.BooleanVar(
-        value=password_is_enabled()
-    )
-
-    def toggle_protection():
-        set_password_protection(
-            settings_window,
-            protection_var.get()
-        )
-        protection_var.set(password_is_enabled())
-
     tk.Label(
         settings_window,
         text="SECURITY PROTECTION",
@@ -1363,31 +1346,6 @@ def show_settings():
         fg=WHITE,
         bg=BG
     ).pack(pady=10)
-
-    tk.Checkbutton(
-        settings_window,
-        text="Enable Password Protection",
-        variable=protection_var,
-        command=toggle_protection,
-        font=("Segoe UI", 11),
-        fg=WHITE,
-        bg=BG,
-        activebackground=BG,
-        activeforeground=WHITE,
-        selectcolor=CARD
-    ).pack(pady=12)
-
-    tk.Button(
-        settings_window,
-        text="CHANGE PASSWORD",
-        command=lambda: change_password(settings_window),
-        font=("Segoe UI", 11, "bold"),
-        bg=BLUE,
-        fg="white",
-        width=25,
-        relief="flat",
-        pady=10
-    ).pack(pady=20)
 
     tk.Label(
         settings_window,
@@ -1507,14 +1465,4 @@ update_monitoring_status()
 load_events()
 refresh_monitor_status()
 
-# ---------- OPTIONAL PASSWORD LOGIN ----------
-root.withdraw()
-
-if verify_login(root):
-    root.deiconify()
-    root.update()
-    root.lift()
-    root.focus_force()
-    root.mainloop()
-else:
-    root.destroy()
+root.mainloop()
