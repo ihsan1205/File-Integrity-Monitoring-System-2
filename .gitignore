@@ -1,0 +1,29 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# Backup files
+*.bak
+
+# Temporary files
+*.tmp
+# Local application data
+password.json
+monitored_folders.json
+baseline.json
+
+# Old and test files
+monitor_old.py
+monitor_before_backup_integration.py.py
+test.txt
+test_database.py
+check_database.py
