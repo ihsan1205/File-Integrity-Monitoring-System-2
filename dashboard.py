@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
-from recovery import lt_backups, restore_backup, get_backup_metadata
+from recovery import list_backups, restore_backup, get_backup_metadata
 from database import DB_PATH, initialize_database
 
 
