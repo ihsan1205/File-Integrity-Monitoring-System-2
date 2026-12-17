@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+
 from recovery import list_backups, restore_backup, get_backup_metadata
 from database import DB_PATH, initialize_database
 
@@ -601,7 +602,8 @@ menu_item("Security Alerts", lambda: show_security_alerts())
 menu_item("Manage Folders", manage_folders)
 menu_item("Event Logs", lambda: show_event_logs())
 menu_item("File Recovery", show_file_recovery)
-menu_item("Settings", lambda: show_settings())
+menu_item("Settings")
+
 tk.Label(
     sidebar,
     text="FIM PROJECT 2026",
@@ -1323,38 +1325,6 @@ def stop_monitoring():
 
 
 
-# ---------- SETTINGS WINDOW ----------
-def show_settings():
-    settings_window = tk.Toplevel(root)
-    settings_window.title("FIM - Settings")
-    settings_window.geometry("500x400")
-    settings_window.configure(bg=BG)
-    settings_window.resizable(False, False)
-
-    tk.Label(
-        settings_window,
-        text="SYSTEM SETTINGS",
-        font=("Segoe UI", 20, "bold"),
-        fg=BLUE,
-        bg=BG
-    ).pack(pady=(25, 20))
-
-    tk.Label(
-        settings_window,
-        text="SECURITY PROTECTION",
-        font=("Segoe UI", 12, "bold"),
-        fg=WHITE,
-        bg=BG
-    ).pack(pady=10)
-
-    tk.Label(
-        settings_window,
-        text="File Integrity Monitoring System",
-        font=("Segoe UI", 9),
-        fg=WHITE,
-        bg=BG
-    ).pack(pady=15)
-
 
 # ---------- DASHBOARD BUTTONS ----------
 buttons = tk.Frame(panel, bg=CARD)
@@ -1456,7 +1426,6 @@ def close_application():
 
 
 root.protocol("WM_DELETE_WINDOW", close_application)
-
 
 
 # ---------- START AUTOMATIC REFRESH ----------
