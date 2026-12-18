@@ -6,16 +6,31 @@ Uses the existing project database at: FIM/fim_database.db
 Preserves existing file_baseline, security_events, and backup records.
 """
 
+# Module for Working with the SQLite database 
 import sqlite3
+
+# Used to make database writes thread-safe
 import threading
+
+# Handles file path easily
 from pathlib import Path
+
+# Lets us build helper functions for with-statements
 from contextlib import contextmanager
 
+# Folder where this file (database.py) is Located
 APP_DIR = Path(__file__).resolve().parent
+
+# Main Project Folder (Parent of the app folder)
 PROJECT_DIR = APP_DIR.parent
+
+# Full path of the fim_database.db file
 DB_PATH = PROJECT_DIR / "fim_database.db"
 
+# Wait up to 30 seconds if the database is busy
 DB_TIMEOUT = 30
+
+# Lock so only one thread writes to the database at a time
 _write_lock = threading.RLock()
 
 RISK_RULES = {
