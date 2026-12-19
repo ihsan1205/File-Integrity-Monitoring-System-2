@@ -69,7 +69,7 @@ def initialize_database():
     Call once when the dashboard/monitor starts, not before every query/write.
     """
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-
+ # write look functionlity hai
     with _write_lock:
         with get_connection() as connection:
             # WAL lets dashboard readers coexist more smoothly with monitor writes.
